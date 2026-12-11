@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
 <style>
 /* Identité : noir, blanc, bleu Nomad,
    la bille bleue comme signature. Un seul monde visuel, choisi (pas de thème clair/sombre). */
@@ -46,7 +47,7 @@ h2{font-weight:800;font-stretch:112%;font-size:clamp(36px,6.2vw,96px);line-heigh
 .intro .im{position:absolute;left:var(--pad);top:18px;font-weight:800;font-stretch:112%;font-size:14px;line-height:.95;letter-spacing:.02em}
 .intro .ik{position:absolute;right:var(--pad);top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-k)}
 .intro .ic{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 6px);font-weight:200;font-variation-settings:"wdth" 62;font-size:clamp(88px,16vw,210px);line-height:.78;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.intro .il{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 8px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:right;color:var(--mut-k);line-height:1.6}
+.intro .il{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 8px);max-width:calc(100vw - 2*var(--pad));font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:right;color:var(--mut-k);line-height:1.6}
 .intro .ib{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--a);transform-origin:left;transform:scaleX(0)}
 @media (max-width:640px){.intro .il{right:auto;left:var(--pad);bottom:auto;top:66px;text-align:left}}
 .intro.gone{display:none}
@@ -537,6 +538,51 @@ body:not(.ready) .logo .ln,body:not(.ready) .logo .hz,body:not(.ready) .logo .do
 @media (max-width:980px){.steps6{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.steps6{grid-template-columns:1fr}.steps6 article{min-height:0}}
 
+/* méthode v2 : un parcours piloté par le défilement. La bille avance d'étape en étape,
+   le grand chiffre roule, chaque étape entre à son tour. En animations douces : la grille d'origine. */
+.rbar,.rnum{display:none}
+.js:not([data-motion="soft"]) #methode{padding-bottom:clamp(30px,5vw,70px)}
+.js:not([data-motion="soft"]) .route{position:relative;height:420vh;height:420svh}
+.js:not([data-motion="soft"]) .rpin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(20px,5vh,56px);padding:clamp(86px,14vh,130px) 0 clamp(36px,8vh,90px);isolation:isolate}
+.js:not([data-motion="soft"]) .rpin::before{content:"";position:absolute;inset:0 calc(var(--pad)*-1);z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 46% at calc(var(--pad) + var(--q,0)*75%) 62%,rgba(60,80,240,.26),transparent 72%),radial-gradient(22% 28% at calc(var(--pad) + var(--q,0)*75%) 14%,rgba(111,134,255,.18),transparent 70%)}
+.js:not([data-motion="soft"]) .rbar{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:26px}
+.rbar::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:#2a2d3a}
+.rbar .rfill{position:absolute;left:0;top:8px;height:1px;width:75%;background:linear-gradient(90deg,var(--a),var(--a-k));transform-origin:left;transform:scaleX(var(--q,0))}
+.rbar .rball{position:absolute;top:8px;left:calc(var(--q,0)*75%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px var(--k),0 0 26px 8px rgba(80,110,255,.55);transform:scale(var(--bs,1))}
+.rbar button{position:relative;display:flex;gap:.6em;align-items:baseline;padding:10px 12px 10px 0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#5d6278;transition:color .4s}
+.rbar button i{font-style:normal}
+.rbar button b{font-weight:700;font-variant-numeric:tabular-nums}
+.rbar button::before{content:"";position:absolute;left:0;top:-22px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1px #3a3e4d;transition:background .4s,box-shadow .4s}
+.rbar button:hover{color:#c9cddb}
+.rbar button.done{color:#8a90a8}.rbar button.done::before{background:var(--a);box-shadow:0 0 0 1px var(--a)}
+.rbar button.on{color:#fff}.rbar button.on b{color:var(--a-k)}
+.js:not([data-motion="soft"]) .rstage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,90px);align-items:center;min-height:0}
+.js:not([data-motion="soft"]) .rnum{display:block;height:1em;overflow:hidden;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(110px,22vw,360px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:transparent;-webkit-text-stroke:1.5px rgba(111,134,255,.85);
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.rnum .rn{display:flex;flex-direction:column;transform:translateY(calc(var(--i,0)*-1em));transition:transform 1s var(--io)}
+.rnum .rn span{display:block;height:1em}
+.js:not([data-motion="soft"]) .route .steps6{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+.js:not([data-motion="soft"]) .route .steps6 article{grid-area:1/1;background:none;box-shadow:none;border-radius:0;padding:0;min-height:0;gap:clamp(14px,2.4vh,24px);opacity:0;transform:none;transition:opacity .5s var(--ease) .05s;pointer-events:none}
+.js:not([data-motion="soft"]) .route .steps6 article>*{transform:translateY(46px);filter:blur(8px);opacity:0;transition:transform .9s var(--ease),filter .7s var(--ease),opacity .7s var(--ease)}
+.js:not([data-motion="soft"]) .route .steps6 article.past>*{transform:translateY(-46px)}
+.js:not([data-motion="soft"]) .route .steps6 article.on{opacity:1;pointer-events:auto;transition-delay:0s}
+.js:not([data-motion="soft"]) .route .steps6 article.on>*{transform:none;filter:none;opacity:1}
+.js:not([data-motion="soft"]) .route .steps6 article.on>:nth-child(2){transition-delay:.06s}
+.js:not([data-motion="soft"]) .route .steps6 article.on>:nth-child(3){transition-delay:.14s}
+.js:not([data-motion="soft"]) .route .steps6 article.on>:nth-child(4){transition-delay:.22s}
+.js:not([data-motion="soft"]) .route .steps6 em{display:none}
+.js:not([data-motion="soft"]) .route .steps6 h3{font-size:clamp(46px,7vw,124px)}
+.js:not([data-motion="soft"]) .route .steps6 p{font-size:clamp(17px,1.6vw,23px);line-height:1.45;max-width:30ch;color:#c9cddb}
+.js:not([data-motion="soft"]) .route .steps6 span{justify-self:start;margin-top:6px;border:1px solid #2f3342;border-radius:99px;padding:11px 18px 11px 34px;position:relative;color:#fff;font-size:12px}
+.js:not([data-motion="soft"]) .route .steps6 span::before{content:"";position:absolute;left:15px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--a-k);box-shadow:0 0 10px 2px rgba(111,134,255,.7)}
+@media (max-width:760px){
+  .rbar button i{display:none}
+  .js:not([data-motion="soft"]) .rstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:8px}
+  .js:not([data-motion="soft"]) .rnum{font-size:clamp(96px,30vw,180px)}
+}
+@media (max-height:560px){.js:not([data-motion="soft"]) .rnum{font-size:clamp(90px,14vw,200px)}}
+
 /* démo, contact, pied de page : repris, mis à la nuit */
 
 .end h2{margin-top:14px}
@@ -848,11 +894,19 @@ main p.wide:not(.hsub),.sec p.wide{font-family:var(--sans);font-weight:600;font-
 
 <section class="sec" id="methode">
   <h2 class="cond big rv" style="margin:0"><span class="l"><span>Quatre étapes,</span></span><span class="l"><span style="color:var(--a-k)">zéro surprise.</span></span></h2>
-  <div class="steps6">
+  <div class="route" id="route">
+    <div class="rpin">
+      <div class="rbar" aria-label="Étapes"><button type="button" data-i="0"><b>01</b><i> Découverte</i></button><button type="button" data-i="1"><b>02</b><i> Conception</i></button><button type="button" data-i="2"><b>03</b><i> Fabrication</i></button><button type="button" data-i="3"><b>04</b><i> Lancement</i></button><i class="rfill" aria-hidden="true"></i><b class="rball" aria-hidden="true"></b></div>
+      <div class="rstage">
+        <div class="rnum" aria-hidden="true"><span class="rn"><span>01</span><span>02</span><span>03</span><span>04</span></span></div>
+        <div class="steps6">
     <article class="fd"><em class="wide">01</em><h3 class="cond">Découverte</h3><p>Appel découverte, analyse de votre marque, de vos clients et de vos concurrents.</p><span>Vous recevez un diagnostic clair</span></article>
     <article class="fd"><em class="wide">02</em><h3 class="cond">Conception</h3><p>Arborescence, messages clés et maquettes. Vous validez avant la moindre ligne de code.</p><span>Vous recevez les maquettes</span></article>
     <article class="fd"><em class="wide">03</em><h3 class="cond">Fabrication</h3><p>Développement, animations, référencement et tests sur tous les écrans.</p><span>Vous recevez un site testé</span></article>
     <article class="fd"><em class="wide">04</em><h3 class="cond">Lancement</h3><p>Mise en ligne, prise en main et suivi des premiers résultats.</p><span>Votre site est en ligne</span></article>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -874,6 +928,10 @@ main p.wide:not(.hsub),.sec p.wide{font-family:var(--sans);font-weight:600;font-
   <div class="tog" id="tog" role="group" aria-label="Niveau d’animation"><span>Animations</span><button type="button" data-m="full" aria-pressed="true">Complètes</button><button type="button" data-m="soft" aria-pressed="false">Douces</button><button type="button" id="replay">Revoir l’intro</button></div>
 </footer>
 
+<!-- défilement doux (Lenis) et animations au défilement (GSAP + ScrollTrigger), copiés dans vendor/ -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -881,12 +939,13 @@ const root=document.documentElement, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), R
 const mmOf=px=>Math.round(px*25.4/96)+' mm';
 let ACC='#3050F0',ACCK='#6F86FF';
 let soft=false; /* animations toujours actives, même en mode « réduire les animations » */
+const go=(y,smooth)=>{if(window.lenis)window.lenis.scrollTo(y,{immediate:!smooth,force:true,duration:1.4});else scrollTo({top:y,behavior:smooth?'smooth':'auto'});};
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 function setMotion(m){soft=m==='soft';root.dataset.motion=m;$$('#tog button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));}
 setMotion(soft?'soft':'full');
 $$('#tog button[data-m]').forEach(b=>b.onclick=()=>setMotion(b.dataset.m));
-$('#softnote').onclick=()=>{setMotion('full');scrollTo(0,0);setTimeout(()=>{if(typeof runIntro==='function')runIntro();},60);};
+$('#softnote').onclick=()=>{setMotion('full');go(0);setTimeout(()=>{if(typeof runIntro==='function')runIntro();},60);};
 
 
 const clock=$('#clock');
@@ -1168,9 +1227,11 @@ function runIntro(){
     act=2;removeEventListener('resize',onRz);t2=now;requestAnimationFrame(count);
   }
   requestAnimationFrame(frame);
+  /* filet de sécurité : si l'animation est interrompue (onglet en arrière-plan, appareil lent), le site s'ouvre quand même */
+  setTimeout(()=>{if(run===introRun&&!ended){ended=true;intro.classList.add('out','lift');setTimeout(done,250);setTimeout(()=>{if(run===introRun)intro.classList.add('gone');},1150);}},END+D1+2500);
 }
 runIntro();
-$('#replay').onclick=()=>{scrollTo(0,0);setTimeout(runIntro,60);};
+$('#replay').onclick=()=>{go(0);setTimeout(runIntro,60);};
 /* ================= le fil bleu : la bille quitte l'accueil et avance d'étape en étape le long de la page ================= */
 {const secs=['#pourquoi','#simulations','#savoir-faire','#methode','#end'].map(q=>$(q)).filter(Boolean);
   const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');
@@ -1208,11 +1269,35 @@ $('#replay').onclick=()=>{scrollTo(0,0);setTimeout(runIntro,60);};
   addEventListener('resize',()=>setTimeout(geo,200));
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(geo,60));
   const wait=setInterval(()=>{if(introDone){clearInterval(wait);setTimeout(geo,1400);}},200);
-  box.addEventListener('click',()=>scrollTo({top:0,behavior:soft?'auto':'smooth'}));}
+  box.addEventListener('click',()=>go(0,!soft));}
 
 
 /* ================= v6 · simulations : chaque carte joue sa scène toute seule ================= */
 root.classList.add('js');
+
+/* ================= méthode : la bille avance d'étape en étape au fil du défilement ================= */
+{const route=$('#route');if(route){
+  const arts=$$('.steps6 article',route),btns=$$('.rbar button',route),rn=$('.rnum .rn',route),N=arts.length;
+  let idx=-1,ue=0,raf=0;
+  const sm=x=>x*x*(3-2*x);
+  function target(){const r=route.getBoundingClientRect(),vh=innerHeight,p=clamp(-r.top/Math.max(1,r.height-vh),0,1);
+    const u=clamp(p*N-.5,0,N-1),fl=Math.min(Math.floor(u),N-2);return fl+sm(clamp((u-fl-.3)/.4,0,1));}
+  function upd(){raf=0;
+    if(soft){route.style.removeProperty('--q');return;}
+    const t=target();ue+=(t-ue)*.16;if(Math.abs(t-ue)<.001)ue=t;else raf=requestAnimationFrame(upd);
+    const q=ue/(N-1),mv=Math.abs(ue-Math.round(ue));
+    route.style.setProperty('--q',q.toFixed(4));route.style.setProperty('--bs',(1+mv*.9).toFixed(3));
+    const i=Math.round(ue);if(i===idx)return;idx=i;
+    rn.style.setProperty('--i',i);
+    arts.forEach((a,k)=>{a.classList.toggle('on',k===i);a.classList.toggle('past',k<i);});
+    btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
+  btns.forEach((b,k)=>b.onclick=()=>{const top=route.getBoundingClientRect().top+scrollY,h=route.offsetHeight-innerHeight;
+    go(top+h*(k+.5)/N+2,true);});
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+  addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(upd);});
+  $$('#tog button[data-m]').forEach(b=>b.addEventListener('click',()=>{idx=-1;ue=target();upd();}));
+  ue=target();upd();}}
+
 const sims=$$('.vbox .sim').map(el=>({el,up:null,on:false,t:R()*2}));
 const simOf=id=>sims.find(s=>'sim-'+s.el.dataset.sim===id);
 /* 1 · immobilier : étoiles, et cadrage selon l'écran */
@@ -1453,8 +1538,12 @@ const bP=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.bufferData(gl.AR
 const nL=L.length/4,nP=Pt.length/4,tr=new Float32Array(TR*TL*4),bT=gl.createBuffer();
 const orb=Array.from({length:TR},(_,i)=>({r:1.3+rnd()*1.9,y:(rnd()-.5)*9,sp:(.35+rnd()*.5)*(i%2?1:-1),ph:rnd()*6.28,tl:.25+rnd()*.5,e:.55+rnd()*.45,len:.03+rnd()*.03}));
 gl.enableVertexAttribArray(0);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(0,0,0,0);
-let W=0,H=0,dpr=1;const F=1/Math.tan(17.5*Math.PI/180);
-function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=pin.clientWidth;H=pin.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);}
+let W=0,H=0,dpr=1,PAD=20,GAP=60;const F=1/Math.tan(17.5*Math.PI/180);
+/* les blocs de texte (intro, fin) ne passent jamais sous la spirale ni hors de l'écran */
+const txt=items.filter(el=>!el.classList.contains('card'));
+function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=pin.clientWidth;H=pin.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);
+  const m=W<760,axis=W*(m?.78:.63);PAD=cl(W*.028,20,40);GAP=m?Math.max(40,W*.1):Math.min(W*.09,120);
+  txt.forEach(el=>{el.style.maxWidth=Math.max(200,(axis-GAP-PAD)/1.12).toFixed(0)+'px';el._w=el.offsetWidth;});}
 size();addEventListener('resize',size);
 let ue=0,t0=performance.now(),lastY=scrollY,vel=0,spin=0;
 function frame(){requestAnimationFrame(frame);if(document.hidden)return;
@@ -1466,7 +1555,8 @@ function frame(){requestAnimationFrame(frame);if(document.hidden)return;
   const ppu=H/(m?13:8.5),step=H*.55,D=F*H/(2*ppu),axis=W*(m?.78:.63),Rr=m?W*.5:Math.min(W*.26,430),a0=m?.72:.9,P=1500,T=soft?0:(performance.now()-t0)/1000;
   const zf=Math.cos(a0)*Rr,sn=P/(P-zf);
   items.forEach((el,i)=>{const d=i-ue,ad=Math.abs(d);if(ad>1.9){if(el.style.visibility!=='hidden')el.style.visibility='hidden';return;}
-    const a=a0+d*1.5,x=axis-Math.sin(a)*Rr,z=Math.cos(a)*Rr,y=H/2+d*step,s=P/(P-z)/sn,w=cl(1-ad,0,1),o=cl((1.8-ad)/.5,0,1)*(.2+.8*w*w*(3-2*w));
+    const a=a0+d*1.5;let x=axis-Math.sin(a)*Rr;const z=Math.cos(a)*Rr,y=H/2+d*step,s=P/(P-z)/sn,w=cl(1-ad,0,1),o=cl((1.8-ad)/.5,0,1)*(.2+.8*w*w*(3-2*w));
+    if(el._w){const hw=el._w*s*.56;x=cl(x,PAD+hw,Math.max(PAD+hw,axis-GAP-hw));}
     el.style.visibility='visible';el.style.opacity=o.toFixed(3);el.style.zIndex=z>0?6:2;el.style.pointerEvents=ad<.3?'auto':'none';
     el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) translate(-50%,-50%) perspective(1400px) rotateY('+(-(a-a0)*24).toFixed(2)+'deg) scale('+s.toFixed(4)+')';});
   const off=H/(2*ppu)+3+ue*step/ppu,rot=-ue*1.5+Math.sin(T*.3)*.2;
@@ -1483,6 +1573,31 @@ function frame(){requestAnimationFrame(frame);if(document.hidden)return;
   pin.style.setProperty('--ax',(axis/W*100).toFixed(2)+'%');
 }
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ================= défilement doux (Lenis) piloté par l'horloge de GSAP, et effets liés au défilement =================
+   Coupés en mode « Animations douces » : on revient au défilement natif et les effets sont annulés. */
+(()=>{
+const root=document.documentElement,G=window.gsap&&window.ScrollTrigger?window.gsap:null,L=window.Lenis;
+if(G)G.registerPlugin(ScrollTrigger);
+let lenis=null,ctx=null;
+function fx(){if(!G)return;ctx=G.context(()=>{
+  /* les grands titres glissent un peu moins vite que la page : une profondeur discrète */
+  G.utils.toArray('.sec h2.big').forEach(h=>G.fromTo(h,{yPercent:22},{yPercent:-12,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'bottom top',scrub:true}}));
+  /* la section contact s'ouvre comme un rideau bleu : coins arrondis et marges qui s'effacent */
+  const end=document.getElementById('end');
+  if(end)G.fromTo(end,{clipPath:'inset(0% 5% 0% 5% round 36px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:end,start:'top bottom',end:'top 25%',scrub:true}});
+});}
+function on(){if(lenis)return;
+  if(L){lenis=new L({lerp:.1,wheelMultiplier:1,anchors:{duration:1.4},autoRaf:!G});window.lenis=lenis;if(G)lenis.on('scroll',ScrollTrigger.update);}
+  fx();}
+function off(){if(lenis){lenis.destroy();lenis=null;window.lenis=null;}if(ctx){ctx.revert();ctx=null;}}
+if(G){G.ticker.add(t=>{if(lenis)lenis.raf(t*1000);});G.ticker.lagSmoothing(0);}
+const sync=()=>root.dataset.motion==='soft'?off():on();
+sync();new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-motion']});
+/* les polices et l'intro changent les hauteurs : on recalcule les déclencheurs une fois tout posé */
+if(G){const rf=()=>ScrollTrigger.refresh();addEventListener('load',()=>setTimeout(rf,300));if(document.fonts)document.fonts.ready.then(()=>setTimeout(rf,300));setTimeout(rf,2500);}
 })();
 </script>
 </body>
