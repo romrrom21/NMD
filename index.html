@@ -889,6 +889,62 @@ main p.wide:not(.hsub),.sec p.wide{font-family:var(--sans);font-weight:600;font-
 .intro.v2 .ic,.intro.v2 .il,.intro.v2 .ib{opacity:0;transition:opacity .5s}
 .intro.v2.p2 .ic,.intro.v2.p2 .il,.intro.v2.p2 .ib{opacity:1}
 .intro.v2.out>*:not(canvas){opacity:0}
+
+/* ===== accueil v11 : une bande-annonce des quatre exemples, à la place de l'éclosion ===== */
+.hero.hero{background:#05060a}
+.hero #fluid,.hero canvas.fx2,.hero>.seedball{display:none!important}
+.hero>.reel{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);
+  transition:opacity 1.6s cubic-bezier(.4,0,.2,1);filter:saturate(.9) contrast(1.05)}
+.reel img.on{opacity:1;animation:kb 7.5s linear both}
+.reel img:nth-child(2n).on{animation-name:kb2}
+@keyframes kb{from{transform:scale(1.14) translate(-1.5%,1%)}to{transform:scale(1.02) translate(1.5%,-1%)}}
+@keyframes kb2{from{transform:scale(1.03) translate(1.5%,0)}to{transform:scale(1.15) translate(-1.5%,-1.5%)}}
+.reel .veil{position:absolute;inset:0;background:
+  linear-gradient(rgba(5,6,10,.72),rgba(5,6,10,.25) 30%,rgba(5,6,10,.35) 55%,rgba(5,6,10,.92) 92%),
+  linear-gradient(90deg,rgba(5,6,10,.7),rgba(5,6,10,0) 65%),
+  radial-gradient(70% 60% at 85% 15%,rgba(48,80,240,.28),transparent 70%)}
+.reel .grn{position:absolute;inset:-50%;opacity:.1;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .5s steps(4) infinite}
+.hero>*:not(canvas):not(.reel){z-index:1}
+/* hiérarchie : logo plus discret, promesse en grand */
+.hero .logo{font-size:clamp(54px,min(9vw,13vh),150px)}
+.hero .hsub{margin:auto 0 0;align-self:flex-start;max-width:11em;font-family:"Archivo",sans-serif;font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;
+  font-size:clamp(46px,min(8.4vw,13vh),150px);line-height:.9;letter-spacing:-.01em;color:#fff;text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+.hero .hsub em{font-style:normal;color:var(--a-k)}
+/* la phrase d'un seul tenant : le mot qui change suit le texte, à la même taille */
+.hero .say{margin-top:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.32em;row-gap:0;font-size:clamp(22px,2.6vw,40px)}
+.hero .say .lead{font-size:1em;color:#b9bfd2;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.hero .band{flex:1 1 9em;min-width:0;height:auto;min-height:0;font-size:1em}
+.hero .kw.k2{font-size:1em;line-height:1.15;letter-spacing:-.025em}
+.hero #softnote{flex-basis:100%}
+@media (max-width:719px){.hero .kw{white-space:nowrap}.hero .band{min-height:0;flex-basis:100%}}
+/* bas d'écran : défiler, chapitres de la bande-annonce, boutons */
+.hero .hbot{grid-template-columns:auto 1fr auto;align-items:center;margin-top:clamp(6px,1.4vw,18px)}
+.hero .scr{color:#8f95ab}
+.chap{display:flex;gap:clamp(12px,2vw,28px);justify-self:center}
+.chap button{display:grid;gap:8px;text-align:left;color:#8f95ab;font:inherit;letter-spacing:inherit;text-transform:inherit;transition:color .3s}
+.chap button i{display:block;height:2px;width:clamp(48px,7vw,110px);background:rgba(255,255,255,.18);position:relative;overflow:hidden;border-radius:2px}
+.chap button i::after{content:"";position:absolute;inset:0;background:var(--a-k);transform:scaleX(0);transform-origin:left}
+.chap button.on{color:#fff}
+.chap button.on i::after{animation:chp var(--dur,6s) linear both}
+.chap button.done i::after{transform:none}
+.chap small{display:block;font-size:10px;color:#6f7590;margin-top:3px;letter-spacing:.14em}
+.chap button:hover{color:#fff}
+@keyframes chp{to{transform:none}}
+.hero .btn2:not(.ghost){padding:8px 26px 8px 8px;font-size:12px;box-shadow:0 18px 40px -16px rgba(48,80,240,.8)}
+.hero .btn2:not(.ghost) i{width:40px;height:40px}
+.hero .btn2.ghost{background:none;padding:6px 4px;color:#fff}
+.hero .btn2.ghost i{background:none;border:1px solid rgba(255,255,255,.3);border-radius:50%}
+.hero .btn2.ghost:hover{background:none;color:var(--a-k)}
+@media (max-width:1000px){.hero .hbot{grid-template-columns:1fr}.hero .scr{display:none}.chap{justify-self:stretch}.chap button{flex:1}.chap button i{width:100%}}
+@media (max-width:719px){.chap small{display:none}.chap button span{font-size:10px}.hero .cta{display:grid;grid-template-columns:1fr;gap:4px}.hero .btn2{flex:none;white-space:nowrap}.hero .btn2:not(.ghost){justify-content:flex-start}.hero .btn2.ghost{justify-self:start}}
+/* le petit carré bleu de l'en-tête ne double plus le grand logo en haut de page */
+body:not(.mini) .hd6 .mk{opacity:0;pointer-events:none}
+html[data-motion="soft"] .reel img.on{animation:none;transform:scale(1.04)}
+html[data-motion="soft"] .reel .grn{animation:none}
+html[data-motion="soft"] .chap button.on i::after{animation:none;transform:none}
 </style>
 </head>
 <body data-amb="a">
@@ -911,16 +967,28 @@ main p.wide:not(.hsub),.sec p.wide{font-family:var(--sans);font-weight:600;font-
 <main>
 <section class="hero" id="top">
   <canvas id="fluid" aria-hidden="true"></canvas>
+  <div class="reel" aria-hidden="true">
+    <img src="images/rivage-jour.webp" alt="" decoding="async" fetchpriority="high">
+    <img src="images/oued-facade.webp" alt="" decoding="async">
+    <img src="images/braise-feu.webp" alt="" decoding="async">
+    <img src="images/zephyr-patio.webp" alt="" decoding="async">
+    <i class="veil"></i><i class="grn"></i>
+  </div>
   <h1 class="logo" aria-label="NMD Studio"><span class="ln">NMD</span><span class="hz"></span><span class="ln">STUDIO<i class="dot" id="dot"><b></b></i></span></h1>
-  <p class="wide hsub" style="text-align:right;text-wrap:balance">Un site qui vous ressemble.</p>
+  <p class="hsub">Un site qui <em>vous ressemble.</em></p>
   <div class="say">
     <p class="lead">Un seul interlocuteur pour votre</p>
     <div class="band" id="band"><span class="sr" id="srword" aria-live="polite">stratégie</span><div class="kw" id="kw" aria-hidden="true"></div></div>
     <button id="softnote" type="button">Animations réduites sur cet appareil. Tout voir</button>
   </div>
   <div class="hbot">
-    <span>Défiler<br>pour explorer</span>
-    <span class="mid">Sites immersifs sur mesure,<br>pour chaque métier · <span id="clock">Casablanca</span></span>
+    <span class="scr">Défiler<br>pour explorer</span>
+    <div class="chap" aria-label="Exemples à l’écran">
+      <button type="button" class="on" data-i="0"><i></i><span>Maison Rivage<small>Immobilier</small></span></button>
+      <button type="button" data-i="1"><i></i><span>OUED<small>Architecture</small></span></button>
+      <button type="button" data-i="2"><i></i><span>Braise<small>Restaurant</small></span></button>
+      <button type="button" data-i="3"><i></i><span>Dar Zéphyr<small>Riad</small></span></button>
+    </div>
     <div class="cta">
       <a class="btn2 mag" href="https://nmdstudio.fr/contact.html" data-cur="Go"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></i>Démarrer un projet</a>
       <a class="btn2 ghost mag" href="#simulations"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></i>Voir nos exemples</a>
@@ -1229,7 +1297,7 @@ function makeFluid(cv){
 function start(){if(ready)return;ready=true;setWord(0);}
 const fontOk=(document.fonts&&document.fonts.load)?document.fonts.load('800 80px Archivo').catch(()=>{}):Promise.resolve();
 const tryStart=()=>{if(introDone&&fontsDone)start();};
-if(!soft)FX=makeFluid($('#fluid'));if(!FX)hero.classList.add('nofx');
+FX=null;
 Promise.race([fontOk,new Promise(r=>setTimeout(r,1800))]).then(()=>{fontsDone=true;if(FX)FX.mask();tryStart();});
 new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;}).observe(hero);
 let rz,hsy=scrollY;const relayout=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(FX)FX.resize();if(ready)setWord(cur,true);},180);};
@@ -1237,7 +1305,7 @@ addEventListener('resize',relayout);addEventListener('load',relayout);
 setInterval(()=>{if(ready&&heroOn&&!document.hidden)setWord((cur+1)%WORDS.length);},3600);
 (function hf(now){if(FX&&heroOn&&!soft&&!document.hidden){FX.push(scrollY-hsy);FX.frame(now);}hsy=scrollY;requestAnimationFrame(hf);})(performance.now());
 /* ================= héros · Éclosion (Anneau) : une graine de fibres qui éclot derrière NMD STUDIO, à la place de la fumée ================= */
-{const N3='precision highp float;uniform vec2 R,M;uniform float T,A,P,G,S,F,Q,E;uniform vec2 C;'+
+if(false){const N3='precision highp float;uniform vec2 R,M;uniform float T,A,P,G,S,F,Q,E;uniform vec2 C;'+
 'float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
 'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}'+
 'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}'+
@@ -1302,6 +1370,14 @@ setInterval(()=>{if(ready&&heroOn&&!document.hidden)setWord((cur+1)%WORDS.length
     /* hors de l'accueil, l'éclosion est masquée : elle ne doit jamais rester figée derrière la suite du site */
     const vis=()=>{const S=scrollY/(hero.offsetHeight*.95);cv.style.visibility=S>=1?'hidden':'';if(S>=1){Ss=1;}};addEventListener('scroll',vis,{passive:true});vis();}}
 
+
+/* ================= accueil · la bande-annonce : les quatre exemples se succèdent, cliquables ================= */
+{const imgs=$$('.hero .reel img'),bt=$$('.hero .chap button'),DUR=6000;let i=0,tm=0;
+  const show=n=>{i=n;imgs.forEach((im,k)=>{im.classList.toggle('on',k===n);});
+    bt.forEach((b,k)=>{b.classList.remove('on');b.classList.toggle('done',k<n);});void(bt[n]&&bt[n].offsetWidth);if(bt[n]){bt[n].style.setProperty('--dur',DUR+'ms');bt[n].classList.add('on');}};
+  const next=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!soft&&heroOn&&!document.hidden)show((i+1)%imgs.length);next();},DUR);};
+  bt.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);next();}));
+  show(0);next();}
 /* ================= 01 intro, acte 1 : la bille se divise, devient grille, la grille écrit NMD STUDIO ; acte 2 : le compteur, puis le rideau ================= */
 const intro=$('#intro'),icv=$('#icv'),ix=icv.getContext('2d'),logoEl=$('.hero .logo'),imEl=$('#intro .im');
 let introRun=0;
