@@ -1,0 +1,19 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Dépendances (si un jour le projet en a)
+node_modules/
+
+# Données confidentielles : ne jamais les envoyer sur GitHub
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets/
+.claude/settings.local.json
+
+# Fichiers de travail
+*.log
+*.tmp
